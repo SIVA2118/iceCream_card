@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600&display=swap');
+
+.popcorn-page {
+    width: 100%;
+    height: 100%;
+    background-color: #64b5f6;
+    /* Light Blue Background */
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.popcorn-header {
+    padding: 20px 0 10px;
+    text-align: center;
+}
+
+.snack-title {
+    font-family: 'Fredoka One', cursive;
+    color: #ffffff;
+    font-size: 2.5rem;
+    margin: 0;
+    text-shadow: 2px 2px 0px #1976d2;
+}
+
+.snack-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 10px 20px 20px;
+    justify-content: center;
+}
+
+.snack-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.snack-image-wrapper {
+    width: 80px;
+    height: 80px;
+    margin-top: -40px;
+    /* Pull image up */
+    margin-bottom: 5px;
+}
+
+.snack-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.2));
+}
+
+.card-title {
+    font-family: 'Fredoka One', cursive;
+    color: #1976d2;
+    /* Darker Blue */
+    font-size: 1.4rem;
+    margin: 0 0 10px 0;
+}
+
+.snack-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    width: 100%;
+}
+
+.snack-list li {
+    font-family: 'Nunito', sans-serif;
+    color: #424242;
+    font-size: 0.9rem;
+    padding: 4px 0;
+    border-bottom: 1px dashed #e0e0e0;
+}
+
+.snack-list li:last-child {
+    border-bottom: none;
+}

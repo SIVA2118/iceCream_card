@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=Roboto:wght@400;700&family=Playball&display=swap');
+
+.menu-page {
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Layout header top, footer bottom */
+    position: relative;
+    overflow: hidden;
+    font-family: 'Roboto', sans-serif;
+    padding: 0;
+}
+
+/* --- Simple Header --- */
+.menu-header-curve {
+    position: relative;
+    width: 100%;
+    /* height: 120px; Not strictly needed if content flow defines it, but keeps spacing */
+    height: auto;
+    padding: 20px 0 10px;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+
+.header-content {
+    text-align: center;
+    color: #5d4037;
+    /* Revert to brown */
+    margin-top: 0;
+}
+
+.brand-icon {
+    font-size: 3rem;
+    background: #5d4037;
+    /* Brown background */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 5px;
+    border: 2px solid #5d4037;
+    color: #fff;
+    /* White icon */
+}
+
+.brand-name {
+    font-family: 'Rye', serif;
+    font-size: 1.8rem;
+    color: #5d4037;
+    /* Brown text */
+    text-shadow: none;
+    margin: 0;
+}
+
+.brand-sub {
+    font-family: 'Playball', cursive;
+    font-size: 1.4rem;
+    color: #5d4037;
+    /* Brown text */
+    margin: -5px 0 5px;
+    text-shadow: none;
+}
+
+.since-tag {
+    font-size: 0.7rem;
+    color: #5d4037;
+    /* Brown text */
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* --- Content --- */
+.menu-content-scroll {
+    flex-grow: 1;
+    padding: 10px 20px;
+    overflow-y: auto;
+    /* Allow scroll if items overflow page */
+    z-index: 5;
+}
+
+.section-title {
+    font-family: 'Rye', serif;
+    text-align: center;
+    color: #bf2e21;
+    /* Red accent title */
+    margin: 5px 0 10px;
+    font-size: 1.4rem;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 15px;
+    /* Reduce vertical gap */
+}
+
+.menu-item-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+}
+
+.item-image-placeholder {
+    width: 60px;
+    /* Slightly larger holder */
+    height: 60px;
+    background-color: #fff3e0;
+    /* Light cream background for the circle */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    /* Clip image to circle */
+    border: 2px solid #5d4037;
+    /* Optional: adds definition */
+    /* box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); Optional: Keep or remove depending on preference */
+}
+
+.ice-cream-img {
+    width: 100%;
+    /* Fill completely */
+    height: 100%;
+    object-fit: cover;
+    /* Crop to fit circle */
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.2));
+}
+
+.item-title {
+    font-family: 'Rye', serif;
+    font-size: 0.9rem;
+    color: #5d4037;
+    margin: 0;
+}
+
+.item-desc {
+    font-size: 0.6rem;
+    color: #795548;
+    margin: 0;
+    line-height: 1.2;
+}
+
+
+/* --- Curved Footer --- */
+.menu-footer-curve {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    background-color: #5d4037;
+    /* Brown base */
+    clip-path: ellipse(150% 100% at 50% 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 10px;
+    color: #fff;
+}
+
+.menu-footer-curve::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffa726;
+    /* Orange accent */
+    clip-path: ellipse(100% 80% at 20% 100%);
+    /* Reverse curve side */
+    z-index: -1;
+}
+
+.delivery-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.scooter-icon {
+    font-size: 1.5rem;
+}
+
+.delivery-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.delivery-title {
+    font-family: 'Playball', cursive;
+    font-size: 0.9rem;
+    color: #fff;
+}
+
+.delivery-phone {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.address-line {
+    font-size: 0.5rem;
+    opacity: 0.8;
+    text-align: center;
+    width: 80%;
+}
+
+.page-number {
+    position: absolute;
+    bottom: 5px;
+    right: 10px;
+    font-size: 0.7rem;
+    color: white;
+    z-index: 10;
+}

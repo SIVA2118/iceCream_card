@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Oswald:wght@400;500&display=swap');
+
+.juice-page {
+    width: 100%;
+    height: 100%;
+    background-color: #fdfbf7;
+    /* Light cream/white base */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+}
+
+/* Header - Red/Brown block */
+.juice-header {
+    background-color: white;
+    /* Muted Red/Brown from reference */
+    padding: 20px 0 15px;
+    text-align: center;
+    border-bottom: 3px solid #6bb26b;
+    /* Green accent line */
+    position: relative;
+    flex-shrink: 0;
+}
+
+.juice-sub-header {
+    font-family: 'Oswald', sans-serif;
+    color: #5d4037;
+    /* Brown text for visibility on white */
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.juice-main-title {
+    font-family: 'Dancing Script', cursive;
+    color: #8cff8c;
+    /* Bright Lime Green text */
+    font-size: 2.8rem;
+    margin: 0;
+    line-height: 1.1;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Content List */
+.juice-content {
+    flex-grow: 1;
+    background-color: white;
+    /* Continue header color downwards slightly or use image overlap */
+    /* Actually reference has red top half, image bottom half. Let's replicate split */
+    background: linear-gradient(to bottom, #f4efef 40%, #ffffff 40%);
+    padding: 10px 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.juice-list-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.juice-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.juice-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.juice-badge {
+    background-color: #dcedc8;
+    /* Pale green circle */
+    color: #33691e;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    border-radius: 50% 50% 50% 0;
+    /* Teardrop shape */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.juice-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.juice-name-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.juice-name {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    color: #333333;
+    /* Dark Grey/Black for visibility */
+    font-size: 0.85rem;
+}
+
+.juice-desc {
+    font-size: 0.5rem;
+    color: #777777;
+    /* Medium Grey */
+    margin: 0;
+    line-height: 1.1;
+}
+
+/* Footer Image - Torn Effect */
+.juice-footer-image {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 45%;
+    /* Occupy bottom half */
+    z-index: 1;
+}
+
+.torn-paper-edge {
+    position: absolute;
+    top: -15px;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background-color: #ffffff;
+    clip-path: polygon(0% 50%, 5% 65%, 10% 50%, 15% 65%, 20% 50%, 25% 65%, 30% 50%, 35% 65%, 40% 50%, 45% 65%, 50% 50%, 55% 65%, 60% 50%, 65% 65%, 70% 50%, 75% 65%, 80% 50%, 85% 65%, 90% 50%, 95% 65%, 100% 50%, 100% 100%, 0% 100%);
+    transform: rotate(180deg);
+    z-index: 5;
+    /* This creates a white jagged edge transition */
+    /* Simplified: Just use white brush stroke image or CSS clip path on the container above */
+}
+
+/* Adjust content background text for lists that might fall into white area? */
+/* In this specific layout, we keep lists in the top Red area. */
+
+.hero-juice-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

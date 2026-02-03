@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Fredoka:wght@400;600&display=swap');
+
+.front-page {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background-color: #ffffff;
+    /* White background */
+    font-family: 'Quicksand', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #1b4d3e;
+    /* Deep Green */
+    /* Subtle hex pattern overlay */
+    background-image: radial-gradient(#e8e6e1 15%, transparent 16%);
+    background-size: 20px 20px;
+}
+
+/* --- Top Floral Border (CSS Approximation) --- */
+.top-floral-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: url('https://img.freepik.com/free-vector/hand-drawn-floral-border_1188-466.jpg?w=1060&t=st=1678900000~exp=1678900600~hmac=...') repeat-x;
+    /* Placeholder or CSS shapes */
+    display: flex;
+    justify-content: space-between;
+    padding: 5px;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+/* Floral decoration using unicode/css for simplicity if image fails */
+.t-leaf {
+    color: #8da35c;
+    font-size: 1.5rem;
+    transform: rotate(45deg);
+}
+
+/* --- Branding Section --- */
+.brand-container {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
+}
+
+.brand-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: -10px;
+}
+
+.brand-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.brand-logo-img {
+    width: 100px;
+    margin-top: 20px;
+    height: auto;
+    transform: rotate(267deg);
+}
+
+.main-title-green {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #1b4d3e;
+    /* Dark Green */
+    line-height: 1;
+    margin: 0;
+    text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.1);
+}
+
+.sub-title-brown {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #c05e3e;
+    /* Rust/Brown */
+    line-height: 1;
+    margin: 0;
+    /* Removed margin for inline alignment */
+}
+
+/* --- Menu / Services List --- */
+.services-list {
+    display: flex;
+    gap: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #4a4a4a;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 20px;
+}
+
+.service-item {
+    position: relative;
+}
+
+.service-item:not(:last-child)::after {
+    content: '|';
+    margin-left: 10px;
+    color: #c05e3e;
+}
+
+/* --- Menu Divider --- */
+.menu-header {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.5rem;
+    /* Increased size matches image */
+    color: #c05e3e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Ensure centering */
+    gap: 20px;
+    /* Space between lines and text */
+    margin: 15px 0;
+    /* Balanced vertical margin */
+    letter-spacing: 2px;
+}
+
+.menu-line {
+    width: 60px;
+    /* Longer lines */
+    height: 3px;
+    /* Slightly thicker */
+    background-color: #c05e3e;
+    border-radius: 2px;
+    margin: 0;
+    /* Reset margins */
+}
+
+/* --- Central Image --- */
+.center-dish {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 15;
+    /* Bring above footer */
+}
+
+.plate-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+    z-index: 5;
+}
+
+/* Optional side decorations imitating leaves */
+.leaf-deco {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    opacity: 0.6;
+    z-index: 1;
+}
+
+.leaf-left {
+    top: 0;
+    left: -20px;
+    transform: rotate(-30deg);
+}
+
+.leaf-right {
+    bottom: 0;
+    right: -20px;
+    transform: rotate(30deg) scaleX(-1);
+}
+
+/* --- Footer --- */
+.footer-curved {
+    position: absolute;
+    bottom: 0px;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background-color: #2e5a4e;
+    /* Footer Green */
+    transform: skewY(-4deg);
+    transform-origin: bottom right;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    /* Move content to side */
+    padding-right: 30px;
+    padding-bottom: 20px;
+    z-index: 10;
+    border-top: 3px solid #8da35c;
+}
+
+.footer-content {
+    transform: skewY(4deg);
+    /* Counter-skew content */
+    text-align: center;
+    color: white;
+    width: 100%;
+    padding-top: 20px;
+}
+
+.footer-phone {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.phone-icon {
+    background: white;
+    color: #2e5a4e;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-features {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+    font-size: 0.7rem;
+    color: #a4cbb4;
+}
+
+/* --- Amul Corner (Updated to blend) --- */
+.amul-corner {
+    position: absolute;
+    top: 15px;
+    left: 0px;
+    z-index: 20;
+}
+
+.amul-logo {
+    width: 190px;
+    height: auto;
+}

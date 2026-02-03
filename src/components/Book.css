@@ -1,0 +1,366 @@
+.book-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    height: 100vh;
+    background-color: #ffffff;
+    /* White background */
+}
+
+.flip-book {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.page {
+    padding: 20px;
+    background-color: #fffaf0;
+    /* Floral white */
+    color: #5d4037;
+    border: 1px solid #efebe9;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.page-cover {
+    background: radial-gradient(circle, #2b5c53 0%, #1a3a34 100%);
+    color: #e5c575;
+    /* Goldish text color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Add a damask-like pattern overlay if possible, using CSS radial gradients for now */
+.page-cover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        radial-gradient(#3a6d63 15%, transparent 16%),
+        radial-gradient(#3a6d63 15%, transparent 16%);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.cover-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.decorative-border {
+    border: 3px solid #cfaa57;
+    border-radius: 15px;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    box-sizing: border-box;
+    position: relative;
+    background: transparent;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Title Styling */
+.title-group {
+    margin-top: 30px;
+}
+
+.main-title {
+    font-family: 'Rye', serif;
+    /* Or similar ornamental font */
+    font-size: 4em;
+    color: #f7d686;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6), 0 0 10px #8b6b23;
+    letter-spacing: 2px;
+}
+
+.sub-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3em;
+    color: #e3d2a3;
+    margin: -10px 0 15px 0;
+    font-weight: normal;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.cover-description {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9em;
+    color: #e0f2f1;
+    margin: 10px 0;
+    line-height: 1.4;
+    padding: 0 10px;
+}
+
+/* Image */
+.cover-image-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.cover-image {
+    max-width: 90%;
+    max-height: 180px;
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    border: 2px solid #cfaa57;
+}
+
+/* Contact Footer */
+.contact-box {
+    background-color: rgba(29, 61, 54, 0.9);
+    padding: 10px;
+    border-radius: 10px;
+    width: 100%;
+    border-top: 2px solid #cfaa57;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.contact-name {
+    font-weight: bold;
+    color: #ffffff;
+    margin: 0;
+    font-size: 1em;
+}
+
+.contact-phone,
+.contact-address {
+    color: #b2dfdb;
+    margin: 3px 0 0 0;
+    font-size: 0.8em;
+}
+
+/* Flower Decorations (CSS placeholders) */
+.flower-corner {
+    position: absolute;
+    font-size: 2em;
+    color: #f0f4c3;
+    text-shadow: 0 0 5px #cfaa57;
+}
+
+.top-left {
+    top: -10px;
+    left: -10px;
+    transform: rotate(-45deg);
+}
+
+.top-right {
+    top: -10px;
+    right: -10px;
+    transform: rotate(45deg);
+}
+
+.bottom-left {
+    bottom: -10px;
+    left: -10px;
+    transform: rotate(-135deg);
+}
+
+.bottom-right {
+    bottom: -10px;
+    right: -10px;
+    transform: rotate(135deg);
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-top: 15px;
+}
+
+.menu-desc {
+    font-size: 0.9em;
+    color: #8d6e63;
+    margin-bottom: 5px;
+    font-style: italic;
+}
+
+.page-footer {
+    margin-top: auto;
+    text-align: center;
+    font-size: 0.8em;
+    color: #bdbdbd;
+}
+
+.contact-info {
+    margin-top: 30px;
+    font-size: 1.2em;
+}
+
+/* Hard pages (covers) need slightly specific styling to look rigid */
+.page.--hard {
+    background-color: white;
+}
+
+.download-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #2e5a4e;
+    /* Match theme green */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.download-btn:hover {
+    transform: scale(1.1);
+    background-color: #1b4d3e;
+}
+
+.download-btn:active {
+    transform: scale(0.95);
+}
+
+@media print {
+
+    body,
+    html {
+        height: auto;
+        overflow: visible;
+        background-color: white;
+    }
+
+    .book-container {
+        height: auto;
+        display: block;
+        padding: 0;
+        background-color: white;
+    }
+
+    /* Hide the download button */
+    .download-btn {
+        display: none !important;
+    }
+
+    /* Force FlipBook container to be normal block */
+    .flip-book {
+        box-shadow: none;
+        height: auto !important;
+        width: 100% !important;
+        transform: none !important;
+        position: static !important;
+    }
+
+    /* Reset React-PageFlip internal wrappers if possible */
+    .stf__wrapper,
+    .stf__block {
+        height: auto !important;
+        width: 100% !important;
+        position: static !important;
+        transform: none !important;
+        display: block !important;
+        overflow: visible !important;
+    }
+
+    /* Force all pages to show */
+    /* Force all pages to show side-by-side (2-up) */
+    .page {
+        display: block !important;
+        float: left !important;
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+
+        /* Fit two pages on a landscape A4 */
+        width: 48.5% !important;
+        max-width: 450px;
+        height: 700px !important;
+        min-height: 700px;
+        margin: 0.5% !important;
+        border: 1px solid #eee;
+        box-sizing: border-box;
+
+        /* Ensure backgrounds print */
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Page break after every pair of pages */
+    .page:nth-child(even) {
+        page-break-after: always !important;
+        break-after: page !important;
+    }
+
+    /* Reset FlipBook internal height to prevent cutting */
+    .flip-book {
+        height: auto !important;
+    }
+}
+
+/* Responsive overrides */
+@media (max-width: 600px) {
+    .book-container {
+        padding: 5px;
+        align-items: center;
+        justify-content: center;
+        padding-top: 50px;
+        /* Space for top bar/decoration */
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .download-btn {
+        width: 45px;
+        height: 45px;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .download-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Titles */
+    .brand-title-row .main-title-green {
+        font-size: 1.8rem;
+    }
+
+    .sub-title-brown {
+        font-size: 1.3rem;
+    }
+
+    .page-content {
+        padding: 10px;
+        /* Reduce padding on small screens */
+    }
+}

@@ -259,3 +259,61 @@
     width: 190px;
     height: auto;
 }
+
+/* Responsiveness for Front Page */
+@media (max-width: 640px) {
+    .brand-container {
+        margin-top: 30px;
+    }
+
+    .brand-logo-img {
+        width: 80px;
+        margin-top: 10px;
+    }
+
+    .main-title-green {
+        font-size: 2rem;
+    }
+
+    .sub-title-brown {
+        font-size: 1.5rem;
+    }
+
+    .amul-logo {
+        width: 140px;
+    }
+
+    .center-dish {
+        width: 180px;
+        height: 180px;
+    }
+
+    .menu-header {
+        font-size: 1.8rem;
+        gap: 10px;
+    }
+
+    .menu-line {
+        width: 40px;
+    }
+
+    .services-list {
+        font-size: 0.7rem;
+        padding: 0 10px;
+        gap: 5px;
+    }
+
+    .footer-curved {
+        height: 80px;
+        padding-right: 15px;
+        padding-bottom: 15px;
+    }
+
+    .footer-content {
+        padding-top: 15px;
+    }
+
+    .footer-phone {
+        font-size: 1rem;
+    }
+}

@@ -327,22 +327,23 @@
 }
 
 /* Responsive overrides */
-@media (max-width: 600px) {
+@media (max-width: 640px) {
     .book-container {
         padding: 5px;
-        align-items: center;
+        align-items: flex-start;
+        /* Better for tall books on mobile */
         justify-content: center;
-        padding-top: 50px;
-        /* Space for top bar/decoration */
+        padding-top: 20px;
         height: auto;
         min-height: 100vh;
+        overflow-y: auto;
     }
 
     .download-btn {
-        width: 45px;
-        height: 45px;
-        bottom: 15px;
-        right: 15px;
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
     }
 
     .download-btn svg {
@@ -350,17 +351,15 @@
         height: 20px;
     }
 
-    /* Titles */
-    .brand-title-row .main-title-green {
-        font-size: 1.8rem;
+    .flip-book {
+        margin: 0 auto;
     }
+}
 
-    .sub-title-brown {
-        font-size: 1.3rem;
-    }
+@media (max-width: 480px) {
 
-    .page-content {
-        padding: 10px;
-        /* Reduce padding on small screens */
+    /* Reduce font sizes generally */
+    body {
+        font-size: 14px;
     }
 }

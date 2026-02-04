@@ -152,3 +152,32 @@
     height: 100%;
     object-fit: cover;
 }
+
+/* Responsiveness for Juice Page */
+@media (max-width: 640px) {
+    .juice-main-title {
+        font-size: 2rem;
+    }
+
+    .juice-list-container {
+        gap: 8px;
+    }
+
+    .juice-name {
+        font-size: 0.7rem;
+    }
+
+    .juice-desc {
+        font-size: 0.45rem;
+    }
+
+    .juice-badge {
+        width: 16px;
+        height: 16px;
+        font-size: 0.6rem;
+    }
+
+    .juice-col {
+        gap: 8px;
+    }
+}

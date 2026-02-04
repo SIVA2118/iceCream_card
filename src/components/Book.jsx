@@ -199,34 +199,29 @@ function Book(props) {
     const [bookDimensions, setBookDimensions] = React.useState({ width: 450, height: 700 });
 
     React.useEffect(() => {
-        const handleResize = () => {
-            const screenWidth = window.innerWidth;
-            const screenHeight = window.innerHeight;
+        React.useEffect(() => {
+            const handleResize = () => {
+                const screenWidth = window.innerWidth;
+                const screenHeight = window.innerHeight;
 
-            // Mobile (Single Page) consideration usually handled by library if width is small enough
-            // But we can enable explicitly explicit sizing
+                if (screenWidth < 640) {
+                    // Mobile: High aspect ratio, fill width
+                    const newWidth = screenWidth - 20;
+                    const newHeight = Math.min(newWidth * 1.5, screenHeight - 60);
+                    setBookDimensions({ width: newWidth, height: newHeight });
+                } else if (screenWidth < 1024) {
+                    // Tablet: Moderate size
+                    setBookDimensions({ width: 380, height: 600 });
+                } else {
+                    // Desktop: Default size
+                    setBookDimensions({ width: 450, height: 750 });
+                }
+            };
 
-            if (screenWidth < 600) {
-                // Mobile: Fit width with some padding, keep aspect ratio
-                const newWidth = screenWidth - 20; // 10px padding each side
-                const newHeight = (newWidth * 1.55); // Aspect ratio ~1.55
-                // Cap height if it exceeds screen height
-                setBookDimensions({
-                    width: newWidth,
-                    height: Math.min(newHeight, screenHeight - 40)
-                });
-            } else if (screenWidth < 1000) {
-                // Tablet: Slightly smaller
-                setBookDimensions({ width: 350, height: 550 });
-            } else {
-                // Desktop: Full Size
-                setBookDimensions({ width: 450, height: 700 });
-            }
-        };
-
-        handleResize(); // Initial call
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
+            handleResize();
+            window.addEventListener('resize', handleResize);
+            return () => window.removeEventListener('resize', handleResize);
+        }, []);
     }, []);
 
     return (
@@ -248,9 +243,14 @@ function Book(props) {
                 width={bookDimensions.width}
                 height={bookDimensions.height}
                 size="fixed"
+                minWidth={300}
+                maxWidth={900}
+                minHeight={400}
+                maxHeight={1200}
                 showCover={true}
                 mobileScrollSupport={true}
                 className="flip-book"
+                usePortrait={window.innerWidth < 640}
             >
                 <FrontPage />
                 <SecondPage />

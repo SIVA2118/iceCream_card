@@ -87,3 +87,34 @@
 .snack-list li:last-child {
     border-bottom: none;
 }
+
+/* Responsiveness for Popcorn Page */
+@media (max-width: 640px) {
+    .snack-title {
+        font-size: 1.8rem;
+    }
+
+    .snack-card {
+        padding: 10px;
+    }
+
+    .snack-image-wrapper {
+        width: 60px;
+        height: 60px;
+        margin-top: -30px;
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+    }
+
+    .snack-list li {
+        font-size: 0.75rem;
+        padding: 2px 0;
+    }
+
+    .snack-container {
+        gap: 25px;
+        padding-top: 30px;
+    }
+}

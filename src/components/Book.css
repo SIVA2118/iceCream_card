@@ -218,10 +218,18 @@
     background-color: white;
 }
 
-.download-btn {
+.action-buttons {
     position: fixed;
     bottom: 30px;
     right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
+}
+
+.refresh-btn,
+.download-btn {
     width: 60px;
     height: 60px;
     background-color: #2e5a4e;
@@ -234,15 +242,16 @@
     align-items: center;
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    z-index: 1000;
     transition: transform 0.2s, background-color 0.2s;
 }
 
+.refresh-btn:hover,
 .download-btn:hover {
     transform: scale(1.1);
     background-color: #1b4d3e;
 }
 
+.refresh-btn:active,
 .download-btn:active {
     transform: scale(0.95);
 }
@@ -299,30 +308,46 @@
         transform: none !important;
         opacity: 1 !important;
         visibility: visible !important;
+        overflow: hidden !important;
+        /* CRITICAL: Prevent next page from leaking in */
 
         /* Fit two pages on a landscape A4 */
         width: 48.5% !important;
-        max-width: 450px;
-        height: 700px !important;
-        min-height: 700px;
+        max-width: 500px;
+        height: 650px !important;
+        /* Reduced height to ensure fit */
+        min-height: 650px;
         margin: 0.5% !important;
         border: 1px solid #eee;
         box-sizing: border-box;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
 
         /* Ensure backgrounds print */
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
     }
 
-    /* Page break after every pair of pages */
-    .page:nth-child(even) {
+    /* Aggressive page breaks after even elements */
+    .page:nth-child(2n),
+    .flip-book>div:nth-child(2n),
+    [class*="stf__item"]:nth-child(2n) {
         page-break-after: always !important;
         break-after: page !important;
+        clear: both !important;
+    }
+
+    /* Start odd pages on a fresh line */
+    .page:nth-child(2n+1),
+    .flip-book>div:nth-child(2n+1),
+    [class*="stf__item"]:nth-child(2n+1) {
+        clear: left !important;
     }
 
     /* Reset FlipBook internal height to prevent cutting */
     .flip-book {
         height: auto !important;
+        display: block !important;
     }
 }
 
@@ -339,14 +364,20 @@
         overflow-y: auto;
     }
 
+    .action-buttons {
+        bottom: 20px;
+        right: 20px;
+        gap: 10px;
+    }
+
+    .refresh-btn,
     .download-btn {
         width: 50px;
         height: 50px;
-        bottom: 20px;
-        right: 20px;
     }
 
-    .download-btn svg {
+    .download-btn svg,
+    .refresh-btn svg {
         width: 20px;
         height: 20px;
     }

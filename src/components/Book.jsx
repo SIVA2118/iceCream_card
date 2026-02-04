@@ -195,49 +195,65 @@ function Book(props) {
         window.print();
     };
 
+    const handleRefresh = () => {
+        window.location.reload();
+    };
+
     // Responsive Logic
     const [bookDimensions, setBookDimensions] = React.useState({ width: 450, height: 700 });
 
     React.useEffect(() => {
-        React.useEffect(() => {
-            const handleResize = () => {
-                const screenWidth = window.innerWidth;
-                const screenHeight = window.innerHeight;
+        const handleResize = () => {
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
 
-                if (screenWidth < 640) {
-                    // Mobile: High aspect ratio, fill width
-                    const newWidth = screenWidth - 20;
-                    const newHeight = Math.min(newWidth * 1.5, screenHeight - 60);
-                    setBookDimensions({ width: newWidth, height: newHeight });
-                } else if (screenWidth < 1024) {
-                    // Tablet: Moderate size
-                    setBookDimensions({ width: 380, height: 600 });
-                } else {
-                    // Desktop: Default size
-                    setBookDimensions({ width: 450, height: 750 });
-                }
-            };
+            if (screenWidth < 640) {
+                // Mobile: High aspect ratio, fill width
+                const newWidth = screenWidth - 20;
+                const newHeight = Math.min(newWidth * 1.4, screenHeight - 60);
+                setBookDimensions({ width: newWidth, height: newHeight });
+            } else if (screenWidth < 1024) {
+                // Tablet: Moderate size
+                setBookDimensions({ width: 380, height: 550 });
+            } else {
+                // Desktop: Default size
+                setBookDimensions({ width: 450, height: 650 });
+            }
+        };
 
-            handleResize();
-            window.addEventListener('resize', handleResize);
-            return () => window.removeEventListener('resize', handleResize);
-        }, []);
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
     }, []);
 
     return (
         <div className="book-container">
-            {/* Download Button */}
-            <button
-                className="download-btn"
-                onClick={handleDownload}
-                title="Download/Print Book"
-            >
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-            </button>
+            {/* Action Buttons */}
+            <div className="action-buttons">
+                <button
+                    className="refresh-btn"
+                    onClick={handleRefresh}
+                    title="Refresh App"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M23 4v6h-6"></path>
+                        <path d="M1 20v-6h6"></path>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                </button>
+
+                <button
+                    className="download-btn"
+                    onClick={handleDownload}
+                    title="Download/Print Book"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </button>
+            </div>
 
             <HTMLFlipBook
                 width={bookDimensions.width}
